@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <p id="para"></p>
+     <button onclick="jokes()">genrate joke</button>
+ 
+<script>
+var jokes = async ()=>{
+var joke_para = document.getElementById("para")
+
+var response = await fetch("https://v2.jokeapi.dev/joke/Any?blacklistFlags=nsfw,religious,political")
+
+var data = await response.json();
+
+if(data.joke == undefined){
+    joke_para.innerHTML = data.setup + "<br>" + data.delivery
+
+}else{
+    joke_para.innerHTML = data.joke
+}
+
+
+}
+
+
+
+
+
+</script>
+
+
+</body>
+</html>
